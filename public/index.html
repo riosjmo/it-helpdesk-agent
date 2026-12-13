@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IT Helpdesk Assistant</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>IT Helpdesk Assistant</h1>
+      <button id="reset" type="button" class="secondary">New conversation</button>
+    </header>
+
+    <main>
+      <section class="chat" aria-label="Conversation">
+        <ol id="messages" aria-live="polite"></ol>
+        <form id="composer">
+          <label for="input" class="visually-hidden">Describe your IT problem</label>
+          <textarea id="input" rows="2" maxlength="2000" placeholder="Describe your IT problem…" required></textarea>
+          <button id="send" type="submit">Send</button>
+        </form>
+        <p class="hint">I'll never ask for your password or MFA codes.</p>
+      </section>
+
+      <aside>
+        <section>
+          <h2>Triage</h2>
+          <dl id="triage"><dd class="empty">Nothing yet.</dd></dl>
+          <button id="escalate" type="button" disabled>Create ticket</button>
+        </section>
+        <section>
+          <h2>What I remember about you</h2>
+          <dl id="facts"><dd class="empty">Nothing yet.</dd></dl>
+        </section>
+        <section>
+          <h2>Your tickets</h2>
+          <ul id="tickets"><li class="empty">No tickets.</li></ul>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

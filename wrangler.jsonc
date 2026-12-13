@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "it-helpdesk-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-10-01",
+
+  // Chat UI: files in /public are served directly; anything else runs the Worker.
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+
+  // LLM: Workers AI (Llama 3.3).
+  "ai": { "binding": "AI" },
+
+  // Coordination + memory: one SQLite-backed Durable Object per user.
+  "durable_objects": {
+    "bindings": [{ "name": "USER_SESSION", "class_name": "UserSession" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserSession"] }],
+
+  // Multi-step escalation process.
+  "workflows": [
+    { "name": "ticket-workflow", "binding": "TICKET_WORKFLOW", "class_name": "TicketWorkflow" }
+  ],
+
+  "observability": { "enabled": true }
+}
